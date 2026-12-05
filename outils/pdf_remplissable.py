@@ -65,7 +65,9 @@ document.fonts.ready.then(() => {
       nom = libelle;
     }
     zones.push({page: pages.indexOf(page), nom, libelle, multi,
-                x: r.left - p.left, y: r.top - p.top, l: r.width, h: r.height});
+                // intérieur de la zone, bordure exclue
+                x: r.left - p.left + el.clientLeft, y: r.top - p.top + el.clientTop,
+                l: el.clientWidth, h: el.clientHeight});
   });
   const out = document.createElement('pre');
   out.id = '__zones';
@@ -139,7 +141,7 @@ def ajouter_champs(pdf_entree, zones, pdf_sortie):
             NameObject("/F"): NumberObject(4),  # imprimable
             NameObject("/Ff"): NumberObject(4096 if z["multi"] else 0),  # 4096 : plusieurs lignes
             NameObject("/DA"): TextStringObject(f"/Helv {TAILLE_POLICE} Tf 0 g"),
-            NameObject("/MK"): DictionaryObject(),  # ni bordure ni fond : les pointillés de la page restent visibles
+            NameObject("/MK"): DictionaryObject(),  # ni bordure ni fond : le cadre dessiné par la page reste visible
             NameObject("/P"): page.indirect_reference,
         })
         ref = writer._add_object(champ)
