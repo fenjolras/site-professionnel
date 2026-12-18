@@ -134,3 +134,50 @@ section.alterne .bloc-constat .carte { background: #fff; }
   section { padding: 52px 0; }
   .grille-3, .grille-2, .etapes { grid-template-columns: 1fr; }
 }
+
+/* Deux offres : une seule affichée à la fois, selon le bouton radio choisi (sans script).
+   Les boutons radio sont en tête de <main> ; les sections qui suivent réagissent à :checked. */
+.choix-radio { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.offre-construire, .offre-bi { display: none; }
+#choix-construire:checked ~ .offre-construire, #choix-bi:checked ~ .offre-bi { display: block; }
+#choix-construire:checked ~ #attente, #choix-bi:checked ~ #attente { display: none; }
+#choix-construire:checked ~ #contact .depart-bi, #choix-bi:checked ~ #contact .depart-construire { display: none; }
+#choix-construire:checked ~ #contact .depart, #choix-bi:checked ~ #contact .depart { grid-template-columns: 1fr; max-width: 460px; }
+
+label.carte.choix { position: relative; display: block; cursor: pointer; border: 2px solid var(--trait); padding-right: 56px; transition: border-color .15s, box-shadow .15s, background .15s; }
+label.carte.choix:hover { border-color: var(--bleu); box-shadow: 0 4px 16px rgba(13, 54, 107, 0.12); }
+.etiquette-choix { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--bleu) !important; margin-bottom: 6px; }
+.choix .lien { margin-top: 14px; font-weight: 700; color: var(--bleu) !important; }
+.coche { position: absolute; top: 22px; right: 22px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bleu); background: #fff; }
+#choix-construire:checked ~ #situation label[for="choix-construire"],
+#choix-bi:checked ~ #situation label[for="choix-bi"] { border-color: var(--bleu); background: var(--bleu-clair); }
+#choix-construire:checked ~ #situation label[for="choix-construire"] .coche,
+#choix-bi:checked ~ #situation label[for="choix-bi"] .coche { background: var(--bleu); box-shadow: inset 0 0 0 4px #fff; }
+#choix-construire:focus-visible ~ #situation label[for="choix-construire"],
+#choix-bi:focus-visible ~ #situation label[for="choix-bi"] { outline: 3px solid var(--bleu); outline-offset: 3px; }
+
+.attente { border: 2px dashed var(--bleu); border-radius: 12px; padding: 28px; text-align: center; background: var(--bleu-clair); }
+.attente p { font-size: 18px; color: var(--bleu-fonce); margin-bottom: 18px; }
+.changer { float: right; font-size: 15px; font-weight: 600; }
+.changer a { text-decoration: none; }
+
+/* Les deux livrables de l'audit, de même forme */
+.livrables { display: grid; gap: 22px; }
+.livrable { background: #fff; border: 1px solid var(--trait); border-top: 5px solid var(--bleu); border-radius: 12px; padding: 24px; }
+.livrable .num { font-weight: 800; color: var(--bleu); font-size: 14px; letter-spacing: 0.5px; }
+.livrable h3 { margin-top: 4px; }
+.intro-livrable { color: var(--gris); font-size: 16px; margin-bottom: 18px; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tuile { background: var(--fond); border: 1px solid var(--trait); border-radius: 10px; padding: 16px 18px; }
+.tuile h4 { font-size: 16px; font-weight: 700; color: var(--bleu-fonce); margin-bottom: 4px; }
+.tuile p { color: var(--gris); font-size: 15px; }
+.tuile.ia { border-top: 4px solid var(--ia); }
+.tuile.ia h4 { color: var(--ia-titre); }
+.livrables + .encadre { margin-top: 22px; }
+
+.depart { text-align: left; max-width: 900px; margin: 0 auto 36px; }
+.depart .carte { display: flex; flex-direction: column; gap: 6px; }
+.depart .carte p { margin-bottom: 14px; }
+.depart .bouton { margin-top: auto; align-self: flex-start; font-size: 15px; }
+@media (max-width: 900px) { .tuiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .tuiles { grid-template-columns: 1fr; } .changer { float: none; } }

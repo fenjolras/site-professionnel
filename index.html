@@ -16,7 +16,7 @@
     <a class="marque" href="#haut">Florent Enjolras<span>Data et gestion</span></a>
     <nav aria-label="Navigation principale">
       <ul class="nav">
-        <li><a href="#demarche">Démarche</a></li>
+        <li><a href="#situation">Offres</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="#profil">Profil</a></li>
       </ul>
@@ -25,6 +25,10 @@
 </header>
 
 <main id="haut">
+
+  <!-- Choix de la situation, sans script : chaque bouton radio affiche l'offre correspondante (voir style.css, « Deux offres »). -->
+  <input class="choix-radio" type="radio" name="situation" id="choix-construire" aria-label="Indicateurs à construire">
+  <input class="choix-radio" type="radio" name="situation" id="choix-bi" aria-label="Outils de BI en place">
 
   <section class="accroche">
     <div class="conteneur identite">
@@ -51,16 +55,49 @@
         </div>
         <div class="carte ia">
           <h3>Des données structurées pour l'IA</h3>
-          <p>Une organisation des connaissances et une documentation que l'IA peut exploiter pour répondre à vos questions en langage naturel.</p>
+          <p>La connaissance de vos métiers pleinement exploitée par l'IA : des données fiables, produites plus vite, et des informations qui mènent à l'action.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="constats" class="alterne">
+  <section id="situation" class="alterne">
+    <div class="conteneur">
+      <h2>Où en êtes-vous ?</h2>
+      <p class="chapeau">Mon offre dépend de votre situation. <strong>Choisissez celle qui vous correspond</strong> : le constat et la réponse adaptés s'affichent juste en dessous.</p>
+      <div class="grille-2">
+        <label class="carte choix" for="choix-construire">
+          <span class="coche" aria-hidden="true"></span>
+          <p class="etiquette-choix">Situation 1 · Indicateurs à construire</p>
+          <h3>Vos indicateurs sont encore produits à la main</h3>
+          <p>Excel alimenté chaque mois, exports de vos logiciels, peu ou pas d'outil de BI.</p>
+          <p class="lien">Voir la démarche en 6 étapes ↓</p>
+        </label>
+        <label class="carte choix" for="choix-bi">
+          <span class="coche" aria-hidden="true"></span>
+          <p class="etiquette-choix">Situation 2 · Outils de BI en place</p>
+          <h3>Vous utilisez déjà Power BI</h3>
+          <p>Des rapports en place, des données dans SQL Server, mais une production encore lourde et un potentiel de l'IA encore inexploité.</p>
+          <p class="lien">Voir l'audit data et le plan de structuration pour l'IA ↓</p>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section id="attente">
+    <div class="conteneur">
+      <div class="attente">
+        <p><strong>Choisissez votre situation ci-dessus</strong> pour afficher le constat et l'offre qui vous correspondent.</p>
+        <a class="bouton contour" href="#situation">Revenir au choix ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="constats" class="offre-construire">
     <div class="conteneur">
       <div class="bloc bloc-constat">
-        <p class="etiquette">Le constat</p>
+        <p class="changer"><a href="#situation">Changer de situation ↑</a></p>
+        <p class="etiquette">Situation 1 · Le constat</p>
         <h2>Des indicateurs encore produits à la main</h2>
         <p class="chapeau">Dans beaucoup d'entreprises, les indicateurs sont encore produits dans Excel, à la main, chaque mois.<br>Cela pose 4 problèmes.</p>
         <div class="grille-2">
@@ -85,10 +122,10 @@
     </div>
   </section>
 
-  <section id="demarche">
+  <section id="demarche" class="offre-construire">
     <div class="conteneur">
       <div class="bloc bloc-reponse">
-        <p class="etiquette">Ma réponse</p>
+        <p class="etiquette">Situation 1 · Ma réponse</p>
         <h2>Une démarche en 6 étapes, engagée pas à pas</h2>
         <p class="chapeau">Chaque étape donne un livrable solide qui permet d'avancer, et n'engage pas la suivante :<br>vous décidez à chaque fois de poursuivre.</p>
         <div class="etapes">
@@ -151,14 +188,89 @@
     </div>
   </section>
 
+  <section id="audit" class="offre-bi">
+    <div class="conteneur">
+      <div class="bloc bloc-constat">
+        <p class="changer"><a href="#situation">Changer de situation ↑</a></p>
+        <p class="etiquette">Situation 2 · Le constat</p>
+        <h2>Des rapports Power BI qui coûtent encore trop à produire</h2>
+        <p class="chapeau">Power BI et SQL Server sont en place, les rapports existent. Mais leur production repose encore sur des traitements manuels et des règles dispersées.<br>Cela pose 4 problèmes.</p>
+        <div class="grille-2">
+          <div class="carte constat">
+            <h3>Produire et faire évoluer les rapports prend du temps</h3>
+            <p>Les données sont préparées dans chaque rapport, avec des étapes manuelles à chaque mise à jour : ce temps manque pour l'analyse.</p>
+          </div>
+          <div class="carte constat">
+            <h3>Les règles de gestion sont dispersées</h3>
+            <p>Écrites dans les formules des rapports ou connues d'une seule personne, elles sont à reporter partout à chaque évolution, avec des oublis.</p>
+          </div>
+          <div class="carte constat">
+            <h3>Les contrôles restent manuels</h3>
+            <p>Une erreur de source ou de calcul se découvre en réunion, ou pas du tout.</p>
+          </div>
+          <div class="carte constat">
+            <h3>Le potentiel de l'IA n'est pas pleinement exploité</h3>
+            <p>Sans vos définitions ni vos exceptions, l'IA donne des réponses générales, parfois fausses et convaincantes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloc bloc-reponse" style="margin-top: 28px;">
+        <p class="etiquette">Situation 2 · Ma réponse</p>
+        <h2>Audit data et plan de structuration pour l'IA</h2>
+        <p class="chapeau">La connaissance de vos métiers pleinement exploitée par l'IA : des données fiables, produites plus vite, et des informations qui mènent à l'action.</p>
+        <div class="livrables">
+          <div class="livrable">
+            <div class="num">LIVRABLE 1</div>
+            <h3>L'audit de votre chaîne de reporting</h3>
+            <p class="intro-livrable">Ce qui existe aujourd'hui, de la source au lecteur, et ce qu'il faut corriger.</p>
+            <div class="tuiles">
+            <div class="tuile"><h4>Besoins et règles de gestion</h4><p>Ce qui est calculé, où, et de quelle façon.</p></div>
+            <div class="tuile"><h4>Process de production</h4><p>Le parcours de vos données, de la source au lecteur, et les étapes manuelles.</p></div>
+            <div class="tuile"><h4>Qualité des données</h4><p>Anomalies, écarts entre rapports, rapprochement avec un chiffre de référence.</p></div>
+            </div>
+          </div>
+          <div class="livrable">
+            <div class="num">LIVRABLE 2</div>
+            <h3>Le plan de structuration pour l'IA</h3>
+            <p class="intro-livrable">Pour chaque partie, les actions à mener par priorité, avec l'effort estimé et les gains attendus en temps, en fiabilité, en maîtrise et en nouveaux usages. Une feuille de route désigne le premier lot à réaliser.</p>
+            <div class="tuiles">
+            <div class="tuile ia"><h4>Connaissance métier</h4><p>Vos règles de gestion écrites, validées et centralisées, pour que l'IA les exploite.</p></div>
+            <div class="tuile"><h4>Ingestion</h4><p>Extractions automatisées, étapes manuelles supprimées, contrôles à l'arrivée.</p></div>
+            <div class="tuile"><h4>Transformations</h4><p>Règles de gestion calculées une seule fois, en amont des rapports, et testées.</p></div>
+            <div class="tuile"><h4>Visualisation</h4><p>Modèle simplifié, rapports et commentaires d'analyse construits avec l'IA.</p></div>
+            <div class="tuile"><h4>Maintenance</h4><p>Contrôles automatiques : code, chiffres de référence, anomalies des sources.</p></div>
+            <div class="tuile"><h4>Gouvernance</h4><p>Droits d'accès, licences selon l'usage de chaque lecteur, responsables des règles.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="encadre">
+          <p><strong>Ce que le plan vous apporte.</strong> Des règles de gestion écrites une seule fois : une évolution s'applique partout, sans oubli. Des contrôles automatiques à chaque mise à jour. Une IA qui s'appuie sur vos définitions pour construire les modèles, les rapports et les commentaires d'analyse. Des licences adaptées à l'usage de chaque lecteur. Et plus de temps pour interpréter les tendances, simuler des hypothèses et décider des actions correctives.</p>
+          <p>Vos données restent chez vous : aucune n'est transmise à une IA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="contact alterne">
     <div class="conteneur">
       <h2>Par où commencer ?</h2>
-      <p class="chapeau">Que votre besoin soit déjà cadré ou encore à explorer, commencez par le questionnaire de pré-diagnostic : 9 questions, 5 minutes environ. En retour, vous recevez un plan dans les grandes lignes : architecture, outils et planning estimatif. Nous en parlons ensuite lors d'un premier entretien d'une heure, gratuit et sans engagement.</p>
+      <p class="chapeau">Commencez par le questionnaire qui correspond à votre situation : 5 minutes environ. Nous en parlons ensuite lors d'un premier entretien d'une heure, gratuit et sans engagement.</p>
+      <div class="grille-2 depart">
+        <div class="carte depart-construire">
+          <h3>Situation 1 · Indicateurs à construire</h3>
+          <p>Questionnaire de pré-diagnostic, 9 questions. En retour, un plan dans les grandes lignes : architecture, outils et planning estimatif.</p>
+          <a class="bouton contour" href="documents/Questionnaire_prediagnostic.pdf">Questionnaire de pré-diagnostic (PDF)</a>
+        </div>
+        <div class="carte depart-bi">
+          <h3>Situation 2 · Outils de BI en place</h3>
+          <p>Questionnaire de l'audit, 10 questions. En retour, le périmètre de l'audit : ce qui sera examiné, les premiers points d'attention et les accès à prévoir.</p>
+          <a class="bouton contour" href="documents/Questionnaire_audit_data_IA.pdf">Questionnaire de l'audit (PDF)</a>
+        </div>
+      </div>
       <p class="mail"><a href="mailto:florent@enjolras-data.fr">florent@enjolras-data.fr</a></p>
       <div class="actions">
         <a class="bouton plein" href="mailto:florent@enjolras-data.fr?subject=Premier%20%C3%A9change">Écrire un e-mail</a>
-        <a class="bouton contour" href="documents/Questionnaire_prediagnostic.pdf">Télécharger le questionnaire (PDF)</a>
       </div>
       <p class="chapeau" style="margin-top: 28px;">À distance par défaut ; déplacements ponctuels sur site possibles à proximité de Nîmes.</p>
     </div>
@@ -195,7 +307,7 @@
           </ul>
           <h3 style="margin-top: 28px;">Compétences</h3>
           <div class="competences">
-            <span>Contrôle de gestion</span><span>Business intelligence</span><span>Analytics engineering</span>
+            <span>Power BI</span><span>Contrôle de gestion</span><span>Business intelligence</span><span>Analytics engineering</span>
             <span>dbt</span><span>SQL</span><span>SQL Server</span><span>BigQuery (GCP)</span><span>Python</span><span>Airflow</span>
             <span>MyReport</span><span>Excel</span><span>Datavisualisation</span>
             <span>Analyse financière</span><span>Contrôle budgétaire</span>
