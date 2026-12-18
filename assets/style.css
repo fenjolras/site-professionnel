@@ -181,3 +181,4 @@ label.carte.choix:hover { border-color: var(--bleu); box-shadow: 0 4px 16px rgba
 .depart .bouton { margin-top: auto; align-self: flex-start; font-size: 15px; }
 @media (max-width: 900px) { .tuiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .tuiles { grid-template-columns: 1fr; } .changer { float: none; } }
+.note { margin-top: 16px; font-size: 14px; color: var(--gris); font-style: italic; }
